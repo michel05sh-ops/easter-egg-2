@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Aket - Revelación</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    cursor: none;
+    font-family: serif;
+  }
+
+  .escena {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+  }
+
+  .contenido {
+    position: absolute;
+    bottom: 80px;
+    left: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contenido img {
+    width: 280px; /* ojo más grande */
+    margin-bottom: 25px;
+  }
+
+  .frase {
+    font-size: 2.2rem; /* texto un poco más pequeño */
+    color: black;
+    line-height: 1.2;
+  }
+
+  .frase .linea2 {
+    margin-left: 40px; /* ligero desplazamiento a la derecha */
+  }
+
+  .oscuridad {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle 240px at 50% 50%,
+      rgba(0,0,0,0) 0%,
+      rgba(0,0,0,0.85) 60%,
+      rgba(0,0,0,1) 100%
+    );
+  }
+</style>
+</head>
+<body>
+
+<div class="escena">
+  <div class="contenido">
+    <img src="ojo.gif" alt="Ojo parpadeando">
+    <div class="frase">
+      <div>Ya no hay vuelta atrás . . .</div>
+      <div class="linea2">te ha encontrado</div>
+    </div>
+  </div>
+
+  <div class="oscuridad"></div>
+</div>
+
+<script>
+  const oscuridad = document.querySelector(".oscuridad");
+
+  document.addEventListener("mousemove", (e) => {
+    const x = e.clientX;
+    const y = e.clientY;
+
+    oscuridad.style.background = `
+      radial-gradient(
+        circle 240px at ${x}px ${y}px,
+        rgba(0,0,0,0) 0%,
+        rgba(0,0,0,0.85) 60%,
+        rgba(0,0,0,1) 100%
+      )
+    `;
+  });
+</script>
+
+</body>
+</html>
